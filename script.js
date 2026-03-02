@@ -1,5 +1,12 @@
 // ================== GLOBAL ==================
 
+const showsContainer = document.getElementById("shows-container");
+const backButton = document.getElementById("backToShows");
+const mainTitle = document.getElementById("mainTitle");
+
+let showsCache = [];
+let episodesCache = {};
+
 const episodesContainer = document.getElementById("episodes-container");
 const searchBox = document.getElementById("searchBar");
 const dropdownMenuEpisodes = document.getElementById("dropdownEpisode");
