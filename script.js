@@ -201,4 +201,14 @@ function setupDropdownForShow() {
     }
     fetchEpisodes(selectedShowId);
   });
+
+  backButton.addEventListener("click", (e) => {
+  e.preventDefault();
+  displayShows(showsCache);
+
+  dropdownMenuEpisodes.innerHTML = `<option value="">Episodes</option>`;
+  searchBox.value = "";
+  document.getElementById("numberOfEpisodes").textContent = "";
+});
+
 }
