@@ -2,16 +2,16 @@ body {
   font-family: Arial, sans-serif;
   padding: 30px;
   background-image: url("https://images.unsplash.com/photo-1622498186306-1c97361dabbb?q=80&w=987&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D");
-  background-size: cover;        
-  background-position: center;   
-  background-repeat: no-repeat;  
-  background-attachment: fixed; 
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
 }
 
 #dropdown,
 #searchBar {
-  padding: 8px 10px;     
-  font-size: 14px;      
+  padding: 8px 10px;
+  font-size: 14px;
   border-radius: 6px;
   border: 1px solid #ccc;
   margin-right: 10px;
@@ -32,7 +32,7 @@ p {
 
 #episodes-container {
   max-width: 1100px;
-  margin: 0 auto;              
+  margin: 0 auto;
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
   gap: 20px;
@@ -83,6 +83,15 @@ p {
 
 #numberOfEpisodes {
   font-size: 14px;
-  color: #636363;
-
+  color: white;
+  font-weight: bolder;
+}
+.show-card {
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  padding: 15px;
+  margin-top: 0;
+  background-color: #fff;
+  text-align: center;
+  opacity: 0.9;
 }
