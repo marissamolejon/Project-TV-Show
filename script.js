@@ -125,7 +125,7 @@ function searchEpisodes() {
 // ================== DROPDOWN ==================
 
 function setupDropdownForEpisodes() {
-  dropdownMenuEpisodes.innerHTML = `<option value="">Jump to episode...</option>`;
+  dropdownMenuEpisodes.innerHTML = `<option value="">Episodes</option>`;
 
   allEpisodes.forEach((episode) => {
     const episodeCode = createEpisodeCode(episode.season, episode.number);
@@ -154,7 +154,7 @@ function setupDropdownForEpisodes() {
 }
 
 function setupDropdownForShow() {
-  dropdownMenuShow.innerHTML = `<option value="">Jump to shows...</option>`;
+  dropdownMenuShow.innerHTML = `<option value="">Shows</option>`;
 
   allShows.forEach((show) => {
     const option = document.createElement("option");
@@ -169,7 +169,7 @@ function setupDropdownForShow() {
 
     if (!selectedShowId) {
       displayShow(allShows);
-      dropdownMenuEpisodes.innerHTML = "";
+      dropdownMenuEpisodes.innerHTML = `<option value="">Episodes</option>`;
       return;
     }
     fetchEpisodes(selectedShowId);

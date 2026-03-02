@@ -9,14 +9,18 @@
   </head>
 
   <body>
+    <div class="controls">
     <label for="show"></label>
     <select name="show" id="dropdownShow"></select>
 
     <label for="episode"></label>
-    <select name="episode" id="dropdownEpisode"></select>
+    <select name="episode" id="dropdownEpisode">
+    <option value="">Episodes</option>
+    </select>
 
-    <input type="search" placeholder="Type here..." id="searchBar" />
+    <input type="search" placeholder="Search" id="searchBar" />
     <span id="numberOfEpisodes"></span>
+    </div>
     <h1>TV Shows</h1>
 
     <div id="episodes-container"></div>

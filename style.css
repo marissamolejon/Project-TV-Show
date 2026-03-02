@@ -8,13 +8,31 @@ body {
   background-attachment: fixed;
 }
 
-#dropdown,
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+#dropdownShow,
 #searchBar {
   padding: 8px 10px;
   font-size: 14px;
   border-radius: 6px;
   border: 1px solid #ccc;
   margin-right: 10px;
+}
+
+#dropdownEpisode {
+  padding: 8px 10px;
+  font-size: 14px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  margin-right: 10px;
+  min-width: 230px;
+  cursor: pointer;
+  
 }
 
 h1 {
