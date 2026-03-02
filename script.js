@@ -28,13 +28,26 @@ function createEpisodeCode(season, number) {
 // ================== FETCH DATA ==================
 
 window.onload = function () {
-  fetchShows();
+  const storedShows = localStorage.getItem("allShows");
+
+  if (storedShows) {
+    showsCache = JSON.parse(storedShows);
+    displayShows(showsCache);
+    setupDropdownForShow();
+  } else {
+    fetchShows();
+  }
 };
 
 async function fetchShows() {
-  let response = await fetch("https://api.tvmaze.com/shows");
-  allShows = await response.json();
-  displayShow(allShows);
+  if (showsCache.length > 0) return;
+
+  const response = await fetch("https://api.tvmaze.com/shows");
+  showsCache = await response.json();
+
+  localStorage.setItem("allShows", JSON.stringify(showsCache));
+
+  displayShows(showsCache);
   setupDropdownForShow();
 }
 
@@ -72,19 +85,34 @@ function fetchEpisodes(showId) {
 
 // ================== DISPLAY ==================
 
-function displayShow(allShows) {
-  episodesContainer.innerHTML = "";
-  allShows.sort((a, b) => a.name.localeCompare(b.name));
+function displayShows(showList) {
+  showsContainer.innerHTML = "";
+  episodesContainer.style.display = "none";
+  showsContainer.style.display = "grid";
+  backButton.style.display = "none";
+  mainTitle.textContent = "TV Shows";
 
-  allShows.forEach((show) => {
-    let showCard = document.createElement("div");
+  showList.sort((a, b) => a.name.localeCompare(b.name));
+
+  showList.forEach((show) => {
+    const showCard = document.createElement("div");
     showCard.className = "show-card";
-    showCard.innerHTML = ` <div class="show-header">
-        <h2>${show.name}</h2>
-      </div>
-       <img src="${show.image.medium}" alt="${show.name}"></img>
-       <p> ${show.summary} </p> `;
-    episodesContainer.appendChild(showCard);
+
+    showCard.innerHTML = `
+      <h2 class="show-title">${show.name}</h2>
+      <img src="${show.image ? show.image.medium : ''}" />
+      <p>${show.summary}</p>
+      <p><strong>Genres:</strong> ${show.genres.join(" | ")}</p>
+      <p><strong>Status:</strong> ${show.status}</p>
+      <p><strong>Rating:</strong> ${show.rating.average ?? "N/A"}</p>
+      <p><strong>Runtime:</strong> ${show.runtime ?? "N/A"}</p>
+    `;
+
+    showCard.querySelector(".show-title").addEventListener("click", () => {
+      loadEpisodes(show.id, show.name);
+    });
+
+    showsContainer.appendChild(showCard);
   });
 }
 
