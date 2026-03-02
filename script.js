@@ -51,36 +51,28 @@ async function fetchShows() {
   setupDropdownForShow();
 }
 
-function fetchEpisodes(showId) {
-  episodesContainer.innerHTML = "<p>Loading episodes...</p>";
+function loadEpisodes(showId, showName) {
+  showsContainer.style.display = "none";
+  episodesContainer.style.display = "grid";
+  backButton.style.display = "inline";
+  mainTitle.textContent = showName;
 
-  if (localStorage.getItem(showId)) {
-    allEpisodes = JSON.parse(localStorage.getItem(showId));
-
+  if (episodesCache[showId]) {
+    allEpisodes = episodesCache[showId];
     displayEpisodes(allEpisodes);
-    searchEpisodes();
     setupDropdownForEpisodes();
-  } else {
-    fetch(`https://api.tvmaze.com/shows/${showId}/episodes`)
-      .then((response) => {
-        if (!response.ok) {
-          throw new Error("Failed to fetch data");
-        }
-        return response.json();
-      })
-      .then((data) => {
-        allEpisodes = data;
-
-        localStorage.setItem(showId.toString(), JSON.stringify(allEpisodes));
-        displayEpisodes(allEpisodes);
-        searchEpisodes();
-        setupDropdownForEpisodes();
-      })
-      .catch((error) => {
-        episodesContainer.innerHTML =
-          "<p style='color:red;'>Error loading episodes. Please try again later.</p>";
-      });
+    return;
   }
+
+  fetch(`https://api.tvmaze.com/shows/${showId}/episodes`)
+    .then(res => res.json())
+    .then(data => {
+      episodesCache[showId] = data;
+      allEpisodes = data;
+
+      displayEpisodes(allEpisodes);
+      setupDropdownForEpisodes();
+    });
 }
 
 // ================== DISPLAY ==================
@@ -172,7 +164,7 @@ function setupDropdownForEpisodes() {
     dropdownMenuEpisodes.add(option);
   });
 
-  dropdownMenuEpisodes.addEventListener("change", (event) => {
+  dropdownMenuEpisodes.onchange = (event) => {
     const selected = event.target.value;
 
     if (!selected) {
@@ -185,7 +177,7 @@ function setupDropdownForEpisodes() {
     );
 
     displayEpisodes(filtered);
-  });
+  };
 }
 
 function setupDropdownForShow() {
