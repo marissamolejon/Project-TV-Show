@@ -1,8 +1,6 @@
 // ================== GLOBAL ==================
 
-const showsContainer = document.getElementById("shows-container");
-const backButton = document.getElementById("backToShows");
-const mainTitle = document.getElementById("mainTitle");
+
 
 let showsCache = [];
 let episodesCache = {};
@@ -11,9 +9,9 @@ const episodesContainer = document.getElementById("episodes-container");
 const searchBox = document.getElementById("searchBar");
 const dropdownMenuEpisodes = document.getElementById("dropdownEpisode");
 const dropdownMenuShow = document.getElementById("dropdownShow");
-
-let allEpisodes = [];
-let allShows = [];
+const showsContainer = document.getElementById("shows-container");
+const backButton = document.getElementById("backToShows");
+const mainTitle = document.getElementById("mainTitle");
 
 // ================== UTILITIES ==================
 
@@ -37,6 +35,7 @@ window.onload = function () {
   } else {
     fetchShows();
   }
+  searchEpisodes();
 };
 
 async function fetchShows() {
@@ -137,16 +136,25 @@ function displayEpisodes(episodeList) {
 
 function searchEpisodes() {
   searchBox.addEventListener("input", () => {
-    const searchValue = searchBox.value.toLowerCase();
+  const value = searchBox.value.toLowerCase();
 
-    const result = allEpisodes.filter(
-      (episode) =>
-        episode.name.toLowerCase().includes(searchValue) ||
-        episode.summary.toLowerCase().includes(searchValue),
+  if (showsContainer.style.display !== "none") {
+    const filteredShows = showsCache.filter(show =>
+      show.name.toLowerCase().includes(value) ||
+      show.summary.toLowerCase().includes(value) ||
+      show.genres.join(" ").toLowerCase().includes(value)
     );
 
-    displayEpisodes(result);
-  });
+    displayShows(filteredShows);
+  } else {
+    const filteredEpisodes = allEpisodes.filter(ep =>
+      ep.name.toLowerCase().includes(value) ||
+      ep.summary.toLowerCase().includes(value)
+    );
+
+    displayEpisodes(filteredEpisodes);
+  }
+});
 }
 
 // ================== DROPDOWN ==================
@@ -183,32 +191,31 @@ function setupDropdownForEpisodes() {
 function setupDropdownForShow() {
   dropdownMenuShow.innerHTML = `<option value="">Shows</option>`;
 
-  allShows.forEach((show) => {
+  showsCache.forEach((show) => {
     const option = document.createElement("option");
-    option.text = ` ${show.name}`;
+    option.textContent = show.name;
     option.value = show.id;
 
-    dropdownMenuShow.add(option);
+    dropdownMenuShow.appendChild(option);
   });
 
-  dropdownMenuShow.addEventListener("change", (event) => {
+  dropdownMenuShow.onchange = (event) => {
     const selectedShowId = event.target.value;
 
     if (!selectedShowId) {
-      displayShow(allShows);
+      displayShows(showsCache);
       dropdownMenuEpisodes.innerHTML = `<option value="">Episodes</option>`;
       return;
     }
-    fetchEpisodes(selectedShowId);
-  });
 
-  backButton.addEventListener("click", (e) => {
-  e.preventDefault();
-  displayShows(showsCache);
+    const selectedShow = showsCache.find(
+      (show) => show.id === Number(selectedShowId)
+    );
 
-  dropdownMenuEpisodes.innerHTML = `<option value="">Episodes</option>`;
-  searchBox.value = "";
-  document.getElementById("numberOfEpisodes").textContent = "";
-});
-
+    loadEpisodes(selectedShowId, selectedShow.name);
+  };
 }
+
+searchBox.placeholder = showsContainer.style.display !== "none"
+  ? "Search"
+  : "Search episodes...";
