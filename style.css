@@ -101,7 +101,7 @@ p {
 
 #numberOfEpisodes {
   font-size: 14px;
-  color: white;
+  color: rgb(216, 216, 216);
   font-weight: bolder;
 }
 .show-card {
@@ -112,4 +112,23 @@ p {
   background-color: #fff;
   text-align: center;
   opacity: 0.9;
+}
+
+#backContainer {
+  text-align: center;
+  margin: 40px 0;
+}
+
+#backToShows {
+  font-weight: bold;
+  text-decoration: none;
+  font-size: 16px;
+  color: white;
+  background-color: black;
+  padding: 8px 16px;
+  border-radius: 8px;
+}
+
+#backToShows:hover {
+  opacity: 0.8;
 }

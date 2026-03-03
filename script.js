@@ -10,7 +10,7 @@ const searchBox = document.getElementById("searchBar");
 const dropdownMenuEpisodes = document.getElementById("dropdownEpisode");
 const dropdownMenuShow = document.getElementById("dropdownShow");
 const showsContainer = document.getElementById("shows-container");
-const backButton = document.getElementById("backToShows");
+const backContainer = document.getElementById("backContainer");
 const mainTitle = document.getElementById("mainTitle");
 
 // ================== UTILITIES ==================
@@ -53,7 +53,7 @@ async function fetchShows() {
 function loadEpisodes(showId, showName) {
   showsContainer.style.display = "none";
   episodesContainer.style.display = "grid";
-  backButton.style.display = "inline";
+  backContainer.style.display = "block";
   mainTitle.textContent = showName;
 
   if (episodesCache[showId]) {
@@ -80,7 +80,7 @@ function displayShows(showList) {
   showsContainer.innerHTML = "";
   episodesContainer.style.display = "none";
   showsContainer.style.display = "grid";
-  backButton.style.display = "none";
+  backContainer.style.display = "none";
   mainTitle.textContent = "TV Shows";
 
   showList.sort((a, b) => a.name.localeCompare(b.name));
